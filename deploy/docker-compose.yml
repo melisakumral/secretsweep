@@ -1,0 +1,20 @@
+# Local dashboard: published on the host loopback only.
+#   SECRETSWEEP_TOKEN=change-me docker compose -f deploy/docker-compose.yml up --build
+# then open http://127.0.0.1:7979/?token=change-me
+# The container needs no network: secretsweep never makes outbound requests.
+services:
+  secretsweep:
+    build:
+      context: ..
+    environment:
+      SECRETSWEEP_TOKEN: ${SECRETSWEEP_TOKEN:?set SECRETSWEEP_TOKEN}
+    ports:
+      - "127.0.0.1:7979:7979"
+    volumes:
+      # The tree to scan, read-only; edits trigger a rescan.
+      - ${SCAN_DIR:-..}:/scan:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
