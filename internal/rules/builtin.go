@@ -1,0 +1,130 @@
+package rules
+
+import "regexp"
+
+// Builtin returns the built-in rule set, most specific formats first.
+func Builtin() []Rule {
+	return []Rule{
+		{
+			ID:          "private-key",
+			Description: "PEM private key block",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY(?: BLOCK)?-----`),
+			Keywords:    []string{"private key"},
+		},
+		{
+			ID:          "aws-access-key-id",
+			Description: "AWS access key ID",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`\b((?:AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16})\b`),
+			Keywords:    []string{"akia", "asia", "abia", "acca"},
+			MinEntropy:  3.0,
+		},
+		{
+			ID:          "aws-secret-access-key",
+			Description: "AWS secret access key assigned to a variable",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`(?i)aws_?secret_?(?:access_?)?key["']?\s*[:=]+\s*["']?([A-Za-z0-9/+]{40})(?:["'\s,;]|$)`),
+			Keywords:    []string{"secret"},
+			MinEntropy:  3.5,
+		},
+		{
+			ID:          "github-token",
+			Description: "GitHub personal, OAuth, user-to-server or refresh token",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`\b(gh[pousr]_[A-Za-z0-9]{36})\b`),
+			Keywords:    []string{"ghp_", "gho_", "ghu_", "ghs_", "ghr_"},
+			MinEntropy:  3.5,
+		},
+		{
+			ID:          "github-fine-grained-token",
+			Description: "GitHub fine-grained personal access token",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`\b(github_pat_[A-Za-z0-9_]{82})\b`),
+			Keywords:    []string{"github_pat_"},
+		},
+		{
+			ID:          "gitlab-token",
+			Description: "GitLab personal access token",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`\b(glpat-[A-Za-z0-9_\-]{20})\b`),
+			Keywords:    []string{"glpat-"},
+		},
+		{
+			ID:          "stripe-secret-key",
+			Description: "Stripe live secret or restricted key",
+			Severity:    Critical,
+			Pattern:     regexp.MustCompile(`\b((?:sk|rk)_live_[0-9A-Za-z]{24,99})\b`),
+			Keywords:    []string{"_live_"},
+			MinEntropy:  3.5,
+		},
+		{
+			ID:          "slack-token",
+			Description: "Slack bot, user or app token",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`\b(xox[abprs]-[0-9A-Za-z-]{10,72})\b`),
+			Keywords:    []string{"xox"},
+		},
+		{
+			ID:          "slack-webhook",
+			Description: "Slack incoming webhook URL",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`https://hooks\.slack\.com/services/(T[A-Z0-9]{6,12}/B[A-Z0-9]{6,12}/[A-Za-z0-9]{20,32})`),
+			Keywords:    []string{"hooks.slack.com"},
+		},
+		{
+			ID:          "google-api-key",
+			Description: "Google API key",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`\b(AIza[0-9A-Za-z_\-]{35})\b`),
+			Keywords:    []string{"aiza"},
+		},
+		{
+			ID:          "sendgrid-api-key",
+			Description: "SendGrid API key",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`\b(SG\.[0-9A-Za-z_\-]{22}\.[0-9A-Za-z_\-]{43})\b`),
+			Keywords:    []string{"sg."},
+		},
+		{
+			ID:          "npm-token",
+			Description: "npm access token",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`\b(npm_[A-Za-z0-9]{36})\b`),
+			Keywords:    []string{"npm_"},
+			MinEntropy:  3.5,
+		},
+		{
+			ID:          "url-credentials",
+			Description: "Password embedded in a URL",
+			Severity:    High,
+			Pattern:     regexp.MustCompile(`\b[a-zA-Z][a-zA-Z0-9+.\-]{1,20}://[^\s:@/'"]{1,64}:([^\s@/'"]{3,128})@[^\s/'"]+`),
+			Keywords:    []string{"://"},
+			Generic:     true,
+		},
+		{
+			ID:          "jwt",
+			Description: "JSON Web Token",
+			Severity:    Medium,
+			Pattern:     regexp.MustCompile(`\b(eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})`),
+			Keywords:    []string{"eyj"},
+		},
+		{
+			ID:          "password-assignment",
+			Description: "Password literal assigned to a variable or key",
+			Severity:    Medium,
+			Pattern:     regexp.MustCompile(`(?i)(?:password|passwd|passphrase|pwd)\b["']?\s*[:=]+\s*["']([^"'\s]{6,128})["']`),
+			Keywords:    []string{"pass", "pwd"},
+			Generic:     true,
+		},
+		{
+			ID:          "secret-assignment",
+			Description: "Random-looking value assigned to a secret, token or key name",
+			Severity:    Medium,
+			Pattern:     regexp.MustCompile(`(?i)\b[\w.\-]*(?:secret|token|api[_\-]?key|access[_\-]?key|auth[_\-]?key|private[_\-]?key|client[_\-]?secret)[\w.\-]*\b["']?\s*[:=]+\s*["']?([A-Za-z0-9_\-+/=.]{16,256})`),
+			Keywords:    []string{"secret", "token", "key"},
+			MinEntropy:  3.6,
+			Generic:     true,
+		},
+	}
+}
