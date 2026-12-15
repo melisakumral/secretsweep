@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="96" viewBox="0 0 440 96" role="img" aria-label="secretsweep">
+  <rect x="4" y="12" width="72" height="72" rx="18" fill="#eef5e6" stroke="#b9cfae" stroke-width="2"/>
+  <path d="M26 30l-8 18 8 18M54 30l8 18-8 18" fill="none" stroke="#2f4a2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 62L50 34" stroke="#3d8a00" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <circle cx="44" cy="42" r="5.5" fill="#ff4a36"/>
+  <text x="96" y="58" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="40" font-weight="600" letter-spacing="-1"><tspan fill="#2f4a2c">secret</tspan><tspan fill="#3d8a00" font-weight="700">sweep</tspan></text>
+  <text x="98" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#5d7558" letter-spacing="1.5">CATCH LEAKED KEYS BEFORE THE PUSH</text>
+</svg>
