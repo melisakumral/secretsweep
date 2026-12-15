@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/secretsweep
+/secretsweep.exe
+*.test
+*.out
+coverage.*
+.DS_Store
